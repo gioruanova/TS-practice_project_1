@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/src/style.css" rel="stylesheet" />
+
+    <title>Vite + TS</title>
+  </head>
+  <body>
+    <!-- GRID PRODUCTS -->
+    <header class="sticky top-0 bg-white px-3 mt-2">
+      <ul id="cart-list">
+        <template class="rounded-md border bg-gray-200" id="cart-template">
+          <li
+            class="grid grid-cols-3 p-2 m-2 hover:bg-gray-700 gap-3 items-center"
+          >
+            <p class="truncate" data-cart="title">Titulo del producto</p>
+            <div class="justify-self-center-safe">
+              <button
+                class="w-7 bg-red-500 text-white p-2 rounded cursor-pointer"
+                data-cart="decrement"
+              >
+                -
+              </button>
+              <span class="w-7 inline-block text-center" data-cart="quantity"
+                >2</span
+              >
+              <button
+                class="w-7 bg-green-500 text-white p-2 rounded cursor-pointer"
+                data-cart="increment"
+              >
+                +
+              </button>
+            </div>
+            <p class="text-right" id="cart-total" data-cart="price">$500</p>
+          </li>
+        </template>
+      </ul>
+      <p class="text-right p-3 bg-gray-200 rounded" id="cart-total">
+        Total: $500
+      </p>
+    </header>
+
+    <!-- GRID PRODUCTS -->
+    <h1 class="text-center my-3 text-3xl">Products</h1>
+    <main class="grid grid-cols-2 gap-3 px-3" id="product-list">
+      <template id="product-template">
+        <article class="border rounded-md">
+          <img
+            src="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+            alt=""
+            class="w-full h-[200px] object-contain"
+          />
+          <div class="p-3">
+            <h2 class="truncate">Product Title</h2>
+            <p>Price: <span>$10.00</span></p>
+            <button
+              class="bg-blue-500 texth-white rounded-md px-4 py-2 cursor-pointer hover:bg-blue-700"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </article>
+      </template>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
